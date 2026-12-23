@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Café de Ejemplo · Cafetería de barrio</title>
+<meta name="description" content="Página de muestra: carta, horario y contacto de una cafetería inventada.">
+<meta name="theme-color" content="#dedad3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#carta">Ir a la carta</a>
+<header class="ancho">
+  <a class="marca" href="#">Café de Ejemplo</a>
+  <nav aria-label="Principal"><a href="#carta">Carta</a><a href="#visita">Horario</a></nav>
+</header>
+<main>
+  <section class="portada ancho">
+    <div>
+      <h1 data-editable="titulo">Café recién hecho y cosas ricas para acompañar</h1>
+      <p class="bajada" data-editable="bajada">Cafetería de barrio con pastelería del día, tostadas y mesas para quedarse un rato.</p>
+      <p class="estado"><span class="status-dot"></span><span id="statusText"></span></p>
+      <p class="botones"><a class="boton" href="#carta">Ver la carta</a><a class="boton claro" data-wa href="https://wa.me/?text=Hola%2C%20vi%20la%20p%C3%A1gina%20del%20Caf%C3%A9%20de%20Ejemplo">Escribir por WhatsApp</a></p>
+    </div>
+    <img src="fotos/mesa.jpg" width="960" height="641" alt="Mesa de madera con dos cafés negros, un cappuccino en taza celeste y una dona">
+  </section>
+  <section id="carta" class="ancho">
+    <h2>Carta</h2>
+    <div id="lista"></div>
+  </section>
+  <section id="visita" class="banda">
+    <div class="ancho visita">
+      <div>
+        <h2>Horario</h2>
+        <ul data-horario-semana></ul>
+      </div>
+      <img src="fotos/barra.jpg" alt="Barista sirviendo leche en un cappuccino" loading="lazy">
+    </div>
+  </section>
+</main>
+<footer class="ancho">
+  <p><strong>Página de muestra.</strong> Este café no existe: los precios y horarios son inventados. Fotos de StockSnap (CC0).</p>
+</footer>
+<script src="https://panel.matias-medinam26.workers.dev/l/demo/datos.js"></script>
+<script src="script.js"></script>
+<script>window.HORARIO=window.DATOS?.horario||{dias:["08:30 - 19:30","08:30 - 19:30","08:30 - 19:30","08:30 - 19:30","08:30 - 20:30","10:00 - 20:30","Cerrado"]};</script>
+<script src="horario.js"></script>
+</body>
+</html>
