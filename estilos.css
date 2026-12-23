@@ -19,7 +19,8 @@ nav a{padding:12px 10px;text-decoration:none;font-weight:500}nav a:hover{text-de
 .portada img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
 .bajada{font-size:1.18rem;color:var(--suave);margin:18px 0;max-width:34ch}
 .estado{display:flex;align-items:center;gap:10px;font-weight:600;margin:0 0 22px;min-height:1.5em}
-.status-dot{width:10px;height:10px;border-radius:50%;background:#2f7d4b}.status-dot.closed{background:#a3341f}
+.status-dot{width:10px;height:10px;border-radius:50%;background:#2f7d4b!important}.status-dot.closed{background:#a3341f!important}
+#visita h2{margin-bottom:20px}
 .botones{display:flex;flex-wrap:wrap;gap:10px;margin:0}
 .boton{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;background:var(--acento);color:#fff;border:1px solid var(--acento);text-decoration:none;font-weight:600;transition:background .15s,transform .1s}
 .boton:hover{background:#1b5767}.boton:active{transform:translateY(1px)}
