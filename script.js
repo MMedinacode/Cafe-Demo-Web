@@ -30,14 +30,32 @@ for (const c of Object.values(MENU)) {
   }
   document.getElementById('lista').append(crear('h2', '', c.label), ul);
 }
-// Portada: el primer producto con foto de cada categoría y luego los que sigan, hasta tres. Sale de la carta, así el precio nunca queda distinto.
+// Portada: el primer producto con foto de cada categoría y luego los que sigan. Tres van en la barra y tres abajo. Salen de la carta, así el precio nunca queda distinto.
 const conFoto = Object.values(MENU).map(c => c.items.filter(i => i.img));
-const elegidos = [...conFoto.map(l => l[0]), ...conFoto.flatMap(l => l.slice(1))].filter(Boolean).slice(0, 3);
-for (const i of elegidos) {
+const elegidos = [...conFoto.map(l => l[0]), ...conFoto.flatMap(l => l.slice(1))].filter((i, n, todos) => i && todos.indexOf(i) === n);
+for (const i of elegidos.slice(0, 3)) {
+  const li = crear('li', ''); li.append(crear('span', '', i.n), crear('span', 'price', precio(i.p)));
+  document.getElementById('barra').append(li);
+}
+for (const i of elegidos.slice(3, 6)) {
   const li = crear('li', ''), a = crear('a', ''), im = crear('img', '');
   a.href = '#carta'; im.src = foto(i.img); im.alt = ''; im.loading = 'lazy';
   a.append(im, crear('span', 'name', i.n), crear('span', 'price', precio(i.p)));
   li.append(a);
   document.getElementById('destacados').append(li);
 }
-if (!elegidos.length) document.getElementById('destacados').closest('.bloque').hidden = true;
+if (elegidos.length < 4) document.getElementById('destacados').closest('.bloque').hidden = true;
+if (document.documentElement.classList.contains('anda')) {
+  // Los bloques suben suave la primera vez que se ven, uno tras otro dentro de su grupo.
+  const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -8% 0px' });
+  for (const e of document.querySelectorAll('.salida .titular,.destacados li,.par>*,.velo h2,.cuidados>div,.galeria img,#lista h2,.menu-item,.resenas figure')) {
+    e.style.setProperty('--i', [...e.parentNode.children].indexOf(e) % 4);
+    e.classList.add('sube'); io.observe(e);
+  }
+  // El recorrido lo mueve el navegador. Los que aún no saben (iPhone antes de iOS 26, Firefox) lo reciben desde aquí.
+  if (!CSS.supports('animation-timeline: view()')) {
+    const camino = document.querySelector('.camino'), escenario = camino.firstElementChild;
+    const avanzar = () => camino.style.setProperty('--p', Math.min(1, Math.max(0, scrollY / (camino.offsetHeight - escenario.offsetHeight || 1))));
+    addEventListener('scroll', avanzar, { passive: true }); avanzar();
+  }
+}

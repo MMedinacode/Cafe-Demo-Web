@@ -14,8 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600&family=Figtree:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="estilos.css?v=6">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="estilos.css?v=7">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('anda')</script>
+<link rel="preload" as="script" href="script.js?v=5">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -23,7 +24,7 @@
   <div class="ancho barra">
     <a class="marca" href="#inicio">Café de Ejemplo</a>
     <nav aria-label="Principal">
-      <a href="#inicio">Inicio</a><a href="#carta">Carta</a><a href="#nosotros">Nosotros</a><a href="#resenas">Reseñas</a><a href="#visitanos">Visítanos</a>
+      <a href="#inicio">Inicio</a><a href="#carta">Carta</a><a href="#nosotros">Nosotros</a><a href="#resenas">Reseñas</a><a href="#visitanos">Visítanos</a><i class="riel" aria-hidden="true"></i>
     </nav>
     <a class="boton claro chico" href="https://wa.me/?text=Hola%2C%20vi%20la%20p%C3%A1gina%20del%20Caf%C3%A9%20de%20Ejemplo">WhatsApp</a>
   </div>
@@ -33,18 +34,33 @@
 
 <!-- INICIO -->
 <section class="apartado activo" id="inicio">
-  <div class="cabeza grande">
-    <img src="fotos/mesa.jpg" alt="Mesa de madera con dos cafés negros, un cappuccino en taza celeste y una dona" fetchpriority="high">
-    <div class="ancho">
-      <h1 data-editable="titulo">Café recién hecho y cosas ricas para acompañar</h1>
-      <p class="bajada" data-editable="bajada">Cafetería de barrio con pastelería del día, tostadas y mesas para quedarse un rato.</p>
-      <p class="estado"><span class="status-dot"></span><span id="statusText"></span></p>
-      <p class="botones"><a class="boton claro" href="#carta">Ver la carta</a><a class="boton linea" href="#visitanos">Cómo llegar</a></p>
+  <!-- Se entra al local al bajar: tres fotos comunes, sin video. Con una sola foto queda la primera, fija. -->
+  <div class="camino">
+    <div class="escenario">
+      <img src="fotos/mesa.jpg" alt="" fetchpriority="low">
+      <img src="fotos/barra.webp" alt="" fetchpriority="low">
+      <img src="fotos/salon.webp" alt="Salón de una cafetería con muro de ladrillo, pizarra y lámparas colgantes" fetchpriority="high">
+      <div class="escena">
+        <h1 data-editable="titulo">Café recién hecho y cosas ricas para acompañar</h1>
+        <p class="bajada" data-editable="bajada">Cafetería de barrio con pastelería del día, tostadas y mesas para quedarse un rato.</p>
+        <p class="estado"><span class="status-dot"></span><span id="statusText"></span></p>
+        <p class="botones"><a class="boton claro" href="#carta">Ver la carta</a><a class="boton linea" href="#visitanos">Cómo llegar</a></p>
+      </div>
+      <div class="escena">
+        <h2>Hoy en la barra</h2>
+        <ul id="barra"></ul>
+      </div>
+      <div class="escena">
+        <h2>Tu mesa está lista</h2>
+        <p class="botones"><a class="boton claro" href="https://wa.me/?text=Hola%2C%20quiero%20reservar%20una%20mesa.%20Somos%20__%20personas%2C%20para%20el%20d%C3%ADa%20__%20a%20las%20__.">Reservar una mesa</a><a class="boton linea" href="#carta">Ver la carta</a></p>
+      </div>
     </div>
   </div>
-  <div class="ancho bloque">
-    <div class="titular"><h2>Para empezar</h2><a class="enlace" href="#carta">Ver la carta completa</a></div>
-    <ul id="destacados" class="destacados"></ul>
+  <div class="salida">
+    <div class="ancho bloque">
+      <div class="titular"><h2>También hay</h2><a class="enlace" href="#carta">Ver la carta completa</a></div>
+      <ul id="destacados" class="destacados"></ul>
+    </div>
   </div>
   <div class="velo">
     <div class="ancho par">
@@ -70,7 +86,7 @@
 <!-- NOSOTROS -->
 <section class="apartado" id="nosotros">
   <div class="cabeza">
-    <img src="fotos/salon.jpg" alt="Salón de una cafetería con muro de ladrillo, pizarra y lámparas colgantes" loading="lazy">
+    <img src="fotos/salon.webp" alt="Salón de una cafetería con muro de ladrillo, pizarra y lámparas colgantes" loading="lazy">
     <div class="ancho"><h1>Nuestra historia</h1><p class="bajada">Un café chico, de vecinos que se saludan por el nombre.</p></div>
   </div>
   <div class="ancho par bloque">
@@ -78,7 +94,7 @@
       <h2>Partimos con cuatro mesas</h2>
       <p class="grande-texto" data-editable="historia">Abrimos en 2019 con una máquina usada y la receta de queque de la abuela. Hoy son doce mesas, pero la receta es la misma y el pan se sigue horneando antes de abrir.</p>
     </div>
-    <img src="fotos/barra.jpg" alt="Barista sirviendo leche en un café" loading="lazy">
+    <img src="fotos/barra.webp" alt="Barista sirviendo leche en un café" loading="lazy">
   </div>
   <div class="velo">
     <div class="ancho">
@@ -139,10 +155,16 @@
     <p><strong>Página de muestra.</strong> Este café no existe: la historia, las reseñas, los precios, la dirección y el horario son inventados. Fotos de StockSnap (CC0).</p>
   </div>
 </footer>
-<script src="paginas.js"></script>
-<script src="https://panel.matias-medinam26.workers.dev/l/demo/datos.js"></script>
-<script src="script.js?v=3"></script>
-<script>window.HORARIO=window.DATOS?.horario||{dias:["08:30 - 19:30","08:30 - 19:30","08:30 - 19:30","08:30 - 19:30","08:30 - 20:30","10:00 - 20:30","Cerrado"]};</script>
-<script src="horario.js"></script>
+<script src="paginas.js?v=2"></script>
+<script>
+// El panel tiene 3 segundos para mandar la carta; si no alcanza, la página sigue con la que trae escrita.
+(async () => {
+  const cargar = (src, type = '') => new Promise(r => { const s = document.createElement('script'); s.onload = s.onerror = r; s.type = type; s.src = src; document.body.append(s); });
+  await Promise.race([cargar('https://panel.matias-medinam26.workers.dev/l/demo/datos.js'), new Promise(r => setTimeout(r, 3000))]);
+  await cargar('script.js?v=5');
+  window.HORARIO=window.DATOS?.horario||{dias:["08:30 - 19:30","08:30 - 19:30","08:30 - 19:30","08:30 - 19:30","08:30 - 20:30","10:00 - 20:30","Cerrado"]};
+  cargar('horario.js?v=2');
+})();
+</script>
 </body>
 </html>
