@@ -56,6 +56,8 @@ nav{position:relative}
 .destacados img{grid-column:1/-1;width:100%;aspect-ratio:4/3;object-fit:cover;transition:filter .2s}
 .destacados a:hover img{filter:brightness(1.08)}.destacados a:hover .name{text-decoration:underline;text-underline-offset:4px}
 
+/* Si el panel se demora, a los 0,6 s se avisa en vez de dejar el espacio en blanco. */
+#lista:empty::before{content:"Cargando la carta…";color:var(--suave);animation:aparecer .3s .6s both}
 #lista h2{margin:44px 0 12px}#lista h2:first-child{margin-top:0}
 .productos{list-style:none;margin:0;padding:0;display:grid}
 .menu-item{display:grid;grid-template-columns:88px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--linea);min-height:88px}
@@ -143,7 +145,7 @@ html:not(.anda) :is(.escenario>img:not(:nth-of-type(3)),.escena~.escena){display
   .anda .camino{height:auto}
   .escenario,.anda .escenario{position:relative;top:0;height:auto;min-height:0}
   .escenario>img:not(:nth-of-type(3)),.escena~.escena{display:none}
-  .anda :is(.escenario>img,.escena){animation:none}
+  .anda :is(.escenario>img,.escena){animation:none!important}
   .escena{position:relative;inset:auto;padding-block:48px calc(var(--menu) + 28px)}
   h1{font-size:2.3rem}
 }
