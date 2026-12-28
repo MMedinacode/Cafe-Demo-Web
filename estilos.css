@@ -112,7 +112,7 @@ footer{color:#c5d8db;background:linear-gradient(in oklab,var(--claro),var(--medi
 /* Recorrido de la portada. Sin .anda (movimiento reducido o sin JS) queda la primera foto fija. */
 .escenario{position:relative;isolation:isolate;overflow:clip;height:calc(100svh - 66px);min-height:560px;color:#fff;background:var(--noche)}
 .escenario>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.escenario::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--noche),transparent 110px,transparent 28%,rgb(16 48 58/.8) 62%,var(--noche))}
+.escenario::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--noche),transparent 110px,transparent 20%,rgb(16 48 58/.45) 40%,rgb(16 48 58/.82) 62%,var(--noche))}
 .escena{position:absolute;inset:auto 0 calc(var(--menu) + 28px);z-index:1;width:100%;max-width:1180px;margin-inline:auto;padding-inline:20px}
 .escenario :focus-visible{outline-color:#fff}
 html:not(.anda) :is(.escenario>img:not(:nth-of-type(3)),.escena~.escena){display:none}
