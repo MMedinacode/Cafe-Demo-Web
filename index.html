@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600&family=Figtree:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="estilos.css?v=8">
 <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('anda')</script>
-<link rel="preload" as="script" href="https://panel.matias-medinam26.workers.dev/l/demo/datos.js">
+<link id="datos-panel" rel="preload" as="script" href="https://panel.matias-medinam26.workers.dev/l/demo/datos.js">
 <link rel="preload" as="script" href="script.js?v=6">
 <link rel="preload" as="script" href="horario.js?v=2">
 </head>
@@ -162,7 +162,7 @@
 // El panel tiene 3 segundos para mandar la carta; si no alcanza, la página sigue con la que trae escrita.
 (async () => {
   const cargar = (src, type = '') => new Promise(r => { const s = document.createElement('script'); s.onload = s.onerror = r; s.type = type; s.src = src; document.body.append(s); });
-  await Promise.race([cargar('https://panel.matias-medinam26.workers.dev/l/demo/datos.js'), new Promise(r => setTimeout(r, 3000))]);
+  await Promise.race([cargar(document.getElementById('datos-panel').href), new Promise(r => setTimeout(r, 3000))]);
   await cargar('script.js?v=6');
   window.HORARIO=window.DATOS?.horario||{dias:["08:30 - 19:30","08:30 - 19:30","08:30 - 19:30","08:30 - 19:30","08:30 - 20:30","10:00 - 20:30","Cerrado"]};
   cargar('horario.js?v=2');
