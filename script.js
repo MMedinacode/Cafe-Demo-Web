@@ -13,7 +13,13 @@ const MENU = window.DATOS?.menu || {
   ] }
 };
 const crear = (tag, clase, texto) => { const e = document.createElement(tag); e.className = clase; if (texto) e.textContent = texto; return e; };
-const foto = f => /^https?:/.test(f) ? f : 'fotos/' + f;
+// Las fotos propias tienen versión liviana (.webp) y una chica para la lista; las que sube el dueño vienen con su enlace completo.
+const ponerFoto = (im, f, carpeta = '') => {
+  im.alt = ''; im.loading = 'lazy';
+  if (/^https?:/.test(f)) { im.src = f; return; }
+  im.onerror = () => { im.onerror = null; im.src = 'fotos/' + f; };
+  im.src = 'fotos/' + carpeta + f.replace(/\.jpe?g$/, '.webp');
+};
 const precio = p => p ? '$' + p.toLocaleString('es-CL') : 'Consultar';
 for (const c of Object.values(MENU)) {
   const ul = crear('ul', 'productos');
@@ -21,7 +27,7 @@ for (const c of Object.values(MENU)) {
     const li = crear('li', i.img ? 'menu-item' : 'menu-item sin-foto');
     if (i.img) {
       const im = crear('img', '');
-      im.src = foto(i.img); im.alt = ''; im.loading = 'lazy'; im.width = im.height = 88;
+      ponerFoto(im, i.img, 'mini/'); im.width = im.height = 88;
       li.append(im);
     }
     const t = crear('div', ''); t.append(crear('h3', 'name', i.n)); if (i.d) t.append(crear('p', 'desc', i.d));
@@ -39,7 +45,7 @@ for (const i of elegidos.slice(0, 3)) {
 }
 for (const i of elegidos.slice(3, 6)) {
   const li = crear('li', ''), a = crear('a', ''), im = crear('img', '');
-  a.href = '#carta'; im.src = foto(i.img); im.alt = ''; im.loading = 'lazy';
+  a.href = '#carta'; ponerFoto(im, i.img);
   a.append(im, crear('span', 'name', i.n), crear('span', 'price', precio(i.p)));
   li.append(a);
   document.getElementById('destacados').append(li);

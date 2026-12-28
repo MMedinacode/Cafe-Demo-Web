@@ -26,10 +26,10 @@ nav{position:relative}
 .riel{position:absolute;left:0;top:0;height:3px;background:#8fc6d2;transition:transform .35s var(--suelta),width .35s var(--suelta)}
 
 /* Cabeza de cada apartado: la foto se desvanece en el petróleo y este en el claro */
-.cabeza{position:relative;isolation:isolate;overflow:clip;display:grid;align-items:end;min-height:440px;padding:120px 0 190px;color:#fff;
-  background:linear-gradient(in oklab,var(--noche) calc(100% - 170px),var(--medio) calc(100% - 85px),var(--claro))}
-.cabeza>img{position:absolute;inset:0;z-index:-2;width:100%;height:calc(100% - 130px);object-fit:cover;object-position:50% var(--y,50%);-webkit-mask:linear-gradient(transparent,#000 110px,#000 48%,transparent);mask:linear-gradient(transparent,#000 110px,#000 48%,transparent)}
-.cabeza::before{content:"";position:absolute;inset:0 0 130px;z-index:-1;background:linear-gradient(transparent,rgb(16 48 58/.82) 62%,transparent)}
+.cabeza{--baja:90px;position:relative;isolation:isolate;overflow:clip;display:grid;align-items:end;min-height:400px;padding:130px 0 calc(var(--baja) + 50px);color:#fff;
+  background:linear-gradient(in oklab,var(--noche) calc(100% - var(--baja) - 40px),var(--medio) calc(100% - var(--baja)/2 - 20px),var(--claro))}
+.cabeza>img{position:absolute;inset:0;z-index:-2;width:100%;height:calc(100% - var(--baja));object-fit:cover;object-position:50% var(--y,50%);-webkit-mask:linear-gradient(transparent,#000 110px,#000 48%,transparent);mask:linear-gradient(transparent,#000 110px,#000 48%,transparent)}
+.cabeza::before{content:"";position:absolute;inset:0 0 var(--baja);z-index:-1;background:linear-gradient(transparent 12%,rgb(16 48 58/.72) 44%,rgb(16 48 58/.9) 66%,transparent)}
 .cabeza .ancho{width:100%}
 .bajada{font-size:1.2rem;color:#dfeaec;margin-top:16px;max-width:40ch}
 .estado{display:flex;align-items:center;gap:10px;font-weight:600;margin-top:18px;min-height:1.5em}
@@ -42,7 +42,7 @@ nav{position:relative}
 .boton.linea{background:none;border-color:currentColor;color:inherit}.boton.linea:hover{background:rgb(37 111 130/.16)}
 .boton.chico{min-height:44px;padding:0 16px}
 
-.bloque{padding-block:36px 80px}
+.bloque{padding-block:24px 80px}
 .velo{padding-block:110px;background:linear-gradient(in oklab,var(--claro),var(--velo) 35%,var(--velo) 65%,var(--claro))}
 .titular{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:24px}
 .enlace{font-weight:600;padding:10px 0;text-underline-offset:5px}
@@ -80,7 +80,7 @@ figcaption{margin-top:12px;color:var(--suave)}
 [data-horario-semana]{margin-top:16px!important}
 [data-horario-semana] li{font-size:1.05rem!important;border-color:var(--linea)!important}
 .otro{margin-top:44px}
-iframe{width:100%;height:100%;min-height:380px;border:0;border-radius:8px}
+iframe{background:var(--velo);width:100%;height:100%;min-height:380px;border:0;border-radius:8px}
 
 footer{color:#c5d8db;background:linear-gradient(in oklab,var(--claro),var(--medio) 105px,var(--noche) 210px);padding-top:220px}
 .pie{padding-bottom:48px;display:grid;gap:12px}.pie .marca{color:#fff}.pie p{max-width:64ch}
@@ -96,7 +96,7 @@ footer{color:#c5d8db;background:linear-gradient(in oklab,var(--claro),var(--medi
   .ancho{padding-inline:40px}
   .barra .marca{white-space:nowrap}
   nav{display:flex;gap:6px}nav a{padding-inline:14px}
-  .cabeza{min-height:540px}
+  .cabeza{--baja:130px;min-height:540px;padding-bottom:190px}
   .bloque{padding-block:48px 110px}
   .par{grid-template-columns:1fr 1fr;gap:72px;align-items:center}.par.arriba{align-items:stretch}
   .par>img{aspect-ratio:5/4}
@@ -134,10 +134,19 @@ html:not(.anda) :is(.escenario>img:not(:nth-of-type(3)),.escena~.escena){display
 @keyframes barra{0%,24%{transform:none}62%{opacity:1}78%,100%{transform:scale(1.5);opacity:0;visibility:hidden}}
 @keyframes mesa{0%,58%{transform:none}100%{transform:scale(1.16)}}
 @keyframes sale{0%,12%{opacity:1;transform:none}26%,100%{opacity:0;transform:translateY(-28px);visibility:hidden}}
-@keyframes pasa{0%,34%{opacity:0;transform:translateY(28px);visibility:hidden}46%,60%{opacity:1;transform:none;visibility:visible}72%,100%{opacity:0;transform:translateY(-28px);visibility:hidden}}
-@keyframes queda{0%,76%{opacity:0;transform:translateY(28px);visibility:hidden}90%,100%{opacity:1;transform:none;visibility:visible}}
+@keyframes pasa{0%,25%{opacity:0;transform:translateY(28px);visibility:hidden}37%,60%{opacity:1;transform:none;visibility:visible}72%,100%{opacity:0;transform:translateY(-28px);visibility:hidden}}
+@keyframes queda{0%,71%{opacity:0;transform:translateY(28px);visibility:hidden}84%,100%{opacity:1;transform:none;visibility:visible}}
 
 @media(min-width:820px){.escena{padding-inline:40px;bottom:56px}}
+/* Pantalla baja (celular acostado o muy chico): no cabe el recorrido. Queda la primera foto y el alto lo pone el texto. */
+@media(max-height:599px){
+  .anda .camino{height:auto}
+  .escenario,.anda .escenario{position:relative;top:0;height:auto;min-height:0}
+  .escenario>img:not(:nth-of-type(3)),.escena~.escena{display:none}
+  .anda :is(.escenario>img,.escena){animation:none}
+  .escena{position:relative;inset:auto;padding-block:48px calc(var(--menu) + 28px)}
+  h1{font-size:2.3rem}
+}
 
 /* Detalles */
 .sube{opacity:0;transform:translateY(22px);transition:opacity .5s var(--suelta) calc(var(--i)*60ms),transform .6s var(--suelta) calc(var(--i)*60ms)}
@@ -152,8 +161,10 @@ html:not(.anda) :is(.escenario>img:not(:nth-of-type(3)),.escena~.escena){display
 @keyframes aparecer{from{opacity:0;transform:translateY(16px)}}
 @keyframes llegar{from{transform:scale(1.07)}}
 @keyframes latido{from{opacity:.7}to{opacity:0;transform:scale(2.8)}}
+/* Al cambiar de apartado el contenido entra desde el lado hacia donde se avanza; la barra y el menú no se mueven. */
+header{view-transition-name:barra}nav{view-transition-name:menu}
 ::view-transition-old(root){animation:.12s ease-out both irse}
-::view-transition-new(root){animation:.3s var(--suelta) both venir}
+::view-transition-new(root){animation:.35s var(--suelta) both venir}
 @keyframes irse{to{opacity:0}}
-@keyframes venir{from{opacity:0}}
+@keyframes venir{from{opacity:0;transform:translateX(var(--lado,0))}}
 @media(prefers-reduced-motion:reduce){.boton,.riel,.destacados img{transition:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

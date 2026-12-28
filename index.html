@@ -14,9 +14,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600&family=Figtree:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="estilos.css?v=7">
+<link rel="stylesheet" href="estilos.css?v=8">
 <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('anda')</script>
-<link rel="preload" as="script" href="script.js?v=5">
+<link rel="preload" as="script" href="https://panel.matias-medinam26.workers.dev/l/demo/datos.js">
+<link rel="preload" as="script" href="script.js?v=6">
+<link rel="preload" as="script" href="horario.js?v=2">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -37,8 +39,8 @@
   <!-- Se entra al local al bajar: tres fotos comunes, sin video. Con una sola foto queda la primera, fija. -->
   <div class="camino">
     <div class="escenario">
-      <img src="fotos/mesa.jpg" alt="" fetchpriority="low">
-      <img src="fotos/barra.webp" alt="" fetchpriority="low">
+      <img src="fotos/mesa.webp" alt="" loading="lazy" fetchpriority="low">
+      <img src="fotos/barra.webp" alt="" loading="lazy" fetchpriority="low">
       <img src="fotos/salon.webp" alt="Salón de una cafetería con muro de ladrillo, pizarra y lámparas colgantes" fetchpriority="high">
       <div class="escena">
         <h1 data-editable="titulo">Café recién hecho y cosas ricas para acompañar</h1>
@@ -64,7 +66,7 @@
   </div>
   <div class="velo">
     <div class="ancho par">
-      <img src="fotos/manos.jpg" alt="Dos manos sosteniendo una taza de café con leche" loading="lazy">
+      <img src="fotos/manos.webp" alt="Dos manos sosteniendo una taza de café con leche" loading="lazy">
       <div>
         <h2>Esta semana</h2>
         <p class="grande-texto" data-editable="semana">Hay queque de zapallo recién horneado y limonada de menta. El sábado abrimos a las diez.</p>
@@ -77,7 +79,7 @@
 <!-- CARTA -->
 <section class="apartado" id="carta">
   <div class="cabeza">
-    <img style="--y:15%" src="fotos/desayuno.jpg" alt="Croissants, mermeladas y una taza de café sobre una mesa clara" loading="lazy">
+    <img style="--y:15%" src="fotos/desayuno.webp" alt="Croissants, mermeladas y una taza de café sobre una mesa clara" loading="lazy">
     <div class="ancho"><h1>Carta</h1><p class="bajada">Todo se prepara en el momento. ¿Alergias? Pregunta en la caja.</p></div>
   </div>
   <div class="ancho bloque" id="lista"></div>
@@ -87,7 +89,7 @@
 <section class="apartado" id="nosotros">
   <div class="cabeza">
     <img src="fotos/salon.webp" alt="Salón de una cafetería con muro de ladrillo, pizarra y lámparas colgantes" loading="lazy">
-    <div class="ancho"><h1>Nuestra historia</h1><p class="bajada">Un café chico, de vecinos que se saludan por el nombre.</p></div>
+    <div class="ancho"><h1>Nuestra historia</h1><p class="bajada">Un café de barrio, de vecinos que se saludan por el nombre.</p></div>
   </div>
   <div class="ancho par bloque">
     <div>
@@ -105,9 +107,9 @@
         <div><dt>El rato</dt><dd>Hay wifi, enchufes y nadie te apura.</dd></div>
       </dl>
       <div class="galeria">
-        <img src="fotos/meson.jpg" alt="Café con leche sobre el mesón de madera" loading="lazy">
-        <img src="fotos/tostada.jpg" alt="Tostada con palta y tomate" loading="lazy">
-        <img src="fotos/torta.jpg" alt="Trozo de torta de frutilla" loading="lazy">
+        <img src="fotos/meson.webp" alt="Café con leche sobre el mesón de madera" loading="lazy">
+        <img src="fotos/tostada.webp" alt="Tostada con palta y tomate" loading="lazy">
+        <img src="fotos/torta.webp" alt="Trozo de torta de frutilla" loading="lazy">
       </div>
     </div>
   </div>
@@ -116,7 +118,7 @@
 <!-- RESEÑAS: de ejemplo. En la página de un local van solo las reales de su ficha de Google. -->
 <section class="apartado" id="resenas">
   <div class="cabeza">
-    <img style="--y:0%" src="fotos/rincon.jpg" alt="Mesa junto a la ventana con un florero, una cámara y una taza de café" loading="lazy">
+    <img style="--y:0%" src="fotos/rincon.webp" alt="Mesa junto a la ventana con un florero, una cámara y una taza de café" loading="lazy">
     <div class="ancho"><h1>Reseñas</h1><p class="bajada">Estas tres son de ejemplo. En la página de un local van las de su ficha de Google, con nombre y fecha.</p></div>
   </div>
   <div class="ancho bloque resenas">
@@ -129,7 +131,7 @@
 <!-- VISÍTANOS -->
 <section class="apartado" id="visitanos">
   <div class="cabeza">
-    <img src="fotos/meson.jpg" alt="Café con leche sobre un mesón de madera" loading="lazy">
+    <img src="fotos/meson.webp" alt="Café con leche sobre un mesón de madera" loading="lazy">
     <div class="ancho"><h1>Visítanos</h1><p class="bajada">Plaza de Armas, Santiago Centro. A pasos del metro.</p>
       <p class="estado"><span class="status-dot"></span><span id="statusText2"></span></p></div>
   </div>
@@ -155,13 +157,13 @@
     <p><strong>Página de muestra.</strong> Este café no existe: la historia, las reseñas, los precios, la dirección y el horario son inventados. Fotos de StockSnap (CC0).</p>
   </div>
 </footer>
-<script src="paginas.js?v=2"></script>
+<script src="paginas.js?v=3"></script>
 <script>
 // El panel tiene 3 segundos para mandar la carta; si no alcanza, la página sigue con la que trae escrita.
 (async () => {
   const cargar = (src, type = '') => new Promise(r => { const s = document.createElement('script'); s.onload = s.onerror = r; s.type = type; s.src = src; document.body.append(s); });
   await Promise.race([cargar('https://panel.matias-medinam26.workers.dev/l/demo/datos.js'), new Promise(r => setTimeout(r, 3000))]);
-  await cargar('script.js?v=5');
+  await cargar('script.js?v=6');
   window.HORARIO=window.DATOS?.horario||{dias:["08:30 - 19:30","08:30 - 19:30","08:30 - 19:30","08:30 - 19:30","08:30 - 20:30","10:00 - 20:30","Cerrado"]};
   cargar('horario.js?v=2');
 })();

@@ -10,6 +10,8 @@ function abrir() {
   const id = location.hash.slice(1) || 'inicio';
   const este = apartados.find(a => a.id === id);
   if (!este) return; // por ejemplo #contenido, el enlace para saltar el menú
+  const antes = apartados.findIndex(a => a.classList.contains('activo')), ahora = apartados.indexOf(este);
+  document.documentElement.style.setProperty('--lado', Math.sign(ahora - antes) * 24 + 'px');
   for (const a of apartados) a.classList.toggle('activo', a === este);
   for (const a of document.querySelectorAll('nav a')) a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   marcar();
@@ -20,3 +22,5 @@ addEventListener('hashchange', () => document.startViewTransition ? document.sta
 abrir();
 addEventListener('resize', marcar);
 document.fonts?.ready.then(marcar);
+// Con la portada ya cargada se adelantan las fotos de los otros apartados, para que no aparezcan de golpe al entrar.
+addEventListener('load', () => { if (!navigator.connection?.saveData) for (const i of document.querySelectorAll('.cabeza>img')) { i.fetchPriority = 'low'; i.loading = 'eager'; } });
